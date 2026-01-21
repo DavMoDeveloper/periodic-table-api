@@ -1,0 +1,16 @@
+{
+  "name": "periodic-table-api",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0"
+  },
+  "author": "David Moreno",
+  "license": "ISC"
+}
