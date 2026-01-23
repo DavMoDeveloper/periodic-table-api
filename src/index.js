@@ -85,9 +85,10 @@ app.get("/v1/elements", (req, res) => {
 // GET /v1/elements/:symbol
 app.get("/v1/elements/:symbol", (req, res) => {
   const elements = loadElements();
-  const sym = String(req.params.symbol).toLowerCase();
-
-  const el = elements.find(e => e._symbol_lc === sym);
+  const symbol = (req.params.symbol || "").trim().toLowerCase();
+  
+  const el = elements.find(e => (e.symbol || "").trim().toLowerCase() === symbol);
+  
   if (!el) return res.status(404).json({ error: { code: "NOT_FOUND", message: "Element not found" } });
 
   res.json(pickFields(el, null));
