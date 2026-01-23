@@ -4,6 +4,7 @@ import { loadElements } from "./lib/loadData.js";
 import { pickFields } from "./lib/pickFields.js";
 
 const app = express();
+app.set("trust proxy", 1);
 app.use(express.json());
 
 // Rate limit básico en tu backend
@@ -86,7 +87,7 @@ app.get("/v1/elements", (req, res) => {
 app.get("/v1/elements/:symbol", (req, res) => {
   const elements = loadElements();
   const symbol = (req.params.symbol || "").trim().toLowerCase();
-  
+
   const el = elements.find(e => (e.symbol || "").trim().toLowerCase() === symbol);
   
   if (!el) return res.status(404).json({ error: { code: "NOT_FOUND", message: "Element not found" } });
